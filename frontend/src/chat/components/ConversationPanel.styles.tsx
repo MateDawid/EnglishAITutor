@@ -45,3 +45,18 @@ export const StyledChatComposer = styled(ChatComposer)(({ theme }) => ({
     },
   },
 }));
+
+export const ComposerToolbar = styled(Box)({
+  display: 'flex',
+  alignItems: 'flex-end',
+  justifyContent: 'space-between',
+  minHeight: 32,
+  marginTop: -4,
+  paddingBottom: 0,
+});
+
+export const CharacterCounter = styled(Box)(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  fontFamily: '"Arial", sans-serif',
+  fontSize: '0.75rem',
+}));

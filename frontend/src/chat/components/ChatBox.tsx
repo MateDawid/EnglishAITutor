@@ -7,7 +7,6 @@ import { ConversationsList } from './ConversationsList';
 import { ConversationPanel } from './ConversationPanel';
 import { useConversationsList } from './useConversationsList';
 import {
-  getInitialMessagesForConversation,
   getInitialMessagesForConversations,
 } from './ChatBox.utils';
 import { User, Tutor } from '../pages/participants';
@@ -46,7 +45,7 @@ export function ChatBox(): ReactElement {
           (message) => message.conversationId === conversationId
         );
         return {
-          messages: messages.length > 0 ? messages : getInitialMessagesForConversation(conversationId),
+          messages,
         };
       },
     }),
