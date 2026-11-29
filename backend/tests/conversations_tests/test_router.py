@@ -3,7 +3,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.models import DbUser
-from conversations.models import DbConversation
+from conversations.message_role import MessageRole
+from conversations.models import DbConversation, DbMessage
 from factories.user import UserFactory
 
 
@@ -109,5 +110,93 @@ class TestConversationListView:
         THEN: 401 Unauthorized is returned.
         """
         response = await client.get("/conversations")
+
+        assert response.status_code == 401
+
+
+class TestConversationMessagesView:
+    """Tests for GET /conversations/{conversation_id}/messages."""
+
+    async def test_message_list_view_returns_ordered_paginated_messages(
+        self,
+        authenticated_client: AsyncClient,
+        db_session: AsyncSession,
+        test_user: DbUser,
+    ) -> None:
+        """
+        GIVEN: A conversation with messages in different sequence order.
+        WHEN: Its messages are requested with pagination.
+        THEN: Ordered message data and pagination metadata are returned.
+        """
+        conversation = DbConversation(user_id=test_user.id, title="My practice")
+        db_session.add(conversation)
+        await db_session.flush()
+        db_session.add_all(
+            [
+                DbMessage(
+                    conversation_id=conversation.id,
+                    sequence_no=2,
+                    role=MessageRole.ASSISTANT,
+                    content="Second",
+                ),
+                DbMessage(
+                    conversation_id=conversation.id,
+                    sequence_no=1,
+                    role=MessageRole.USER,
+                    content="First",
+                ),
+            ]
+        )
+        await db_session.flush()
+
+        response = await authenticated_client.get(f"/conversations/{conversation.id}/messages?page=1&page_size=1")
+
+        assert response.status_code == 200
+        data = response.json()
+        assert data["total"] == 2
+        assert data["page"] == 1
+        assert data["page_size"] == 1
+        assert data["items"][0]["sequence_no"] == 1
+        assert data["items"][0]["role"] == "USER"
+        assert data["items"][0]["content"] == "First"
+
+    async def test_message_list_view_hides_conversations_owned_by_other_users(
+        self,
+        authenticated_client: AsyncClient,
+        db_session: AsyncSession,
+    ) -> None:
+        """
+        GIVEN: A conversation owned by another user.
+        WHEN: The authenticated user requests its messages.
+        THEN: A not-found response is returned.
+        """
+        UserFactory._meta.sqlalchemy_session = db_session
+        other_user = UserFactory.build(email="other@example.com")
+        db_session.add(other_user)
+        await db_session.flush()
+        conversation = DbConversation(user_id=other_user.id, title="Other practice")
+        db_session.add(conversation)
+        await db_session.flush()
+
+        response = await authenticated_client.get(f"/conversations/{conversation.id}/messages")
+
+        assert response.status_code == 404
+
+    async def test_message_list_view_requires_authentication(
+        self,
+        client: AsyncClient,
+        db_session: AsyncSession,
+        test_user: DbUser,
+    ) -> None:
+        """
+        GIVEN: A conversation and a request without authentication.
+        WHEN: The conversation's messages are requested.
+        THEN: Unauthorized is returned.
+        """
+        conversation = DbConversation(user_id=test_user.id, title="My practice")
+        db_session.add(conversation)
+        await db_session.flush()
+
+        response = await client.get(f"/conversations/{conversation.id}/messages")
 
         assert response.status_code == 401

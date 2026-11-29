@@ -1,9 +1,11 @@
 from typing import Annotated
+import uuid
 
 from auth.models import DbUser
 from auth.services.current_user_service import get_current_user_from_db
-from conversations.schemas import ConversationCreateSchema, ConversationSchema
+from conversations.schemas import ConversationCreateSchema, ConversationSchema, MessageSchema
 from conversations.services.conversation_service import create_conversation_in_db, get_conversations_from_db
+from conversations.services.message_service import get_messages_from_db
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from utils.database import get_db
@@ -50,3 +52,34 @@ async def conversation_list_view(
         PaginatedResponse[ConversationSchema]: The user's paginated conversations.
     """
     return await get_conversations_from_db(db=db, user=user, pagination_query=pagination_query)
+
+
+@router.get(
+    "/{conversation_id}/messages",
+    response_model=PaginatedResponse[MessageSchema],
+    status_code=status.HTTP_200_OK,
+)
+async def message_list_view(
+    conversation_id: uuid.UUID,
+    user: Annotated[DbUser, Depends(get_current_user_from_db)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+    pagination_query: Annotated[PaginationQuery, Depends()],
+) -> PaginatedResponse[MessageSchema]:
+    """
+    Retrieve ordered messages for a conversation owned by the current user.
+
+    Args:
+        conversation_id (uuid.UUID): The conversation identifier.
+        user (DbUser): The current authenticated user.
+        db (AsyncSession): The database session.
+        pagination_query (PaginationQuery): The pagination query parameters.
+
+    Returns:
+        PaginatedResponse[MessageSchema]: The conversation's paginated messages.
+    """
+    return await get_messages_from_db(
+        db=db,
+        user=user,
+        conversation_id=conversation_id,
+        pagination_query=pagination_query,
+    )
