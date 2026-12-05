@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from auth.models import DbUser
 from conversations.models import DbConversation
 from conversations.schemas import ConversationSchema
-from conversations.services.conversation_service import get_conversations_from_db
+from conversations.services.conversation_database_service import get_conversations_from_db
 from factories.user import UserFactory
 from utils.pagination import PaginatedResponse, PaginationQuery
 

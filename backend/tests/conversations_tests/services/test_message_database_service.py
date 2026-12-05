@@ -6,7 +6,7 @@ from auth.models import DbUser
 from conversations.message_role import MessageRole
 from conversations.models import DbConversation, DbMessage
 from conversations.schemas import MessageSchema
-from conversations.services.message_service import get_messages_from_db
+from conversations.services.message_database_service import get_messages_from_db
 from factories.user import UserFactory
 from utils.pagination import PaginatedResponse, PaginationQuery
 
