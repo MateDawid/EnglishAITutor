@@ -212,7 +212,7 @@ The list filters are `word`, `meaning`, `part_of_speech`, and `rating`; sorting 
 
 Requests for a conversation that does not exist or is not owned by the authenticated user return `404`.
 
-WebSocket events also include `error` for connection or message-processing failures. The server assigns message roles and ordering; clients cannot write as the tutor. Completed tutor messages are persisted. The server sends only relevant conversation context and rating information to the external LLM provider. Before first use, users are informed of this data sharing; the provider must not use submitted data for model training and may retain it only as needed for service operation or abuse prevention.
+WebSocket events also include `error` for invalid events or unavailable conversations; invalid events leave the connection open, while unavailable conversations close it with code `1008`. Connections from untrusted origins are rejected. The server assigns message roles and ordering; clients cannot write as the tutor. Completed tutor messages are persisted. The server sends only relevant conversation context and rating information to the external LLM provider. Before first use, users are informed of this data sharing; the provider must not use submitted data for model training and may retain it only as needed for service operation or abuse prevention.
 
 Exact validation limits, error codes, pagination defaults, and WebSocket failure/retry behavior are settled during implementation and recorded in ADRs when they represent significant architectural decisions.
 

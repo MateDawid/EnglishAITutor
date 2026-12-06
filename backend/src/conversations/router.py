@@ -4,9 +4,13 @@ import uuid
 from auth.models import DbUser
 from auth.services.current_user_service import get_current_user_from_db
 from conversations.schemas import ConversationCreateSchema, ConversationSchema, MessageSchema
-from conversations.services.conversation_service import create_conversation_in_db, get_conversations_from_db
-from conversations.services.message_service import get_messages_from_db
-from fastapi import APIRouter, Depends, status
+from conversations.services import (
+    ConversationWebSocketService,
+    create_conversation_in_db,
+    get_conversations_from_db,
+    get_messages_from_db,
+)
+from fastapi import APIRouter, Depends, WebSocket, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from utils.database import get_db
 from utils.pagination import PaginatedResponse, PaginationQuery
@@ -83,3 +87,28 @@ async def message_list_view(
         conversation_id=conversation_id,
         pagination_query=pagination_query,
     )
+
+
+@router.websocket("/{conversation_id}/ws")
+async def conversation_websocket_view(
+    websocket: WebSocket,
+    conversation_id: uuid.UUID,
+    user: Annotated[DbUser, Depends(get_current_user_from_db)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> None:
+    """
+    Handle the WebSocket endpoint for an owned conversation.
+
+    Args:
+        websocket (WebSocket): The active WebSocket connection.
+        conversation_id (uuid.UUID): The conversation identifier.
+        user (DbUser): The current authenticated user.
+        db (AsyncSession): The database session.
+    """
+    service = ConversationWebSocketService(
+        websocket=websocket,
+        conversation_id=conversation_id,
+        user=user,
+        db=db,
+    )
+    await service.handle()
