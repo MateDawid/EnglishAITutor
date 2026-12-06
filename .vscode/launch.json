@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run backend in debug mode",
+      "name": "[DEBUG] Backend",
       "type": "debugpy",
       "request": "attach",
       "connect": {
@@ -18,11 +18,21 @@
       "justMyCode": true
     },
     {
-      "name": "Run frontend in debug mode",
+      "name": "[DEBUG] Frontend",
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:5173",
       "webRoot": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "[DEBUG] Full stack",
+      "configurations": [
+        "[DEBUG] Backend",
+        "[DEBUG] Frontend"
+      ],
+      "stopAll": true
     }
   ]
 }
