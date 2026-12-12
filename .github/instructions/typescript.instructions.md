@@ -1,26 +1,14 @@
 ﻿---
-applyTo: "**/*.{ts,tsx}"
+applyTo: "**/*.{ts,tsx}, !**/*.test.{ts,tsx}, !**/*.spec.{ts,tsx}"
 description: "Use when creating or updating TypeScript code."
 ---
 
-# Writing code
+# Writing TypeScript code to the general code rules.
 
-Follow every rule below when creating or updating TypeScript code.
+## Golden Rules (TypeScript-specific)
 
-## When to Use
-- Creating or updating TypeScript code.
-- Reviewing or fixing existing code for convention compliance.
-
-## Golden Rules (non-negotiable)
-
-1. **Documentation** — Use JSDoc comments for every function, class, and class method. Follow the example below.
-2. **Single responsibility** — each function, class and class method should have a single responsibility.
-3. **Separate concerns** — separate business logic from data access, validation, and presentation.
-4. **Type annotations** — declare types for all function arguments and return values.
-5. **Simplicity** — keep code simple and readable, avoid unnecessary complexity.
-6. **Separate files for each class** — each class should be in its own file, named after the class.
-7. **Testability and low coupling** — Keep functions, classes, and methods small and single-responsibility so they are easy to test independently. Separate business logic from I/O and framework-specific code. Pass dependencies explicitly or inject them rather than relying on global state, and depend on stable interfaces or abstractions instead of concrete implementations where useful. Prefer pure functions for logic that does not need side effects.
-8. **Declaration order** — Declare functions and class methods in invocation order: a caller must appear before the functions or methods it invokes in the same file.
+1. **Documentation format** — Use JSDoc comments. Follow the example below.
+2. **Type annotations** — use JSDoc comments to declare types for all function arguments and return values.
 
 ## Documentation example
 ```typescript
