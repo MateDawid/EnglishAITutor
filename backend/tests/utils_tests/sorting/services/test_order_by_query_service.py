@@ -1,4 +1,4 @@
-from utils.sorting.services.order_by_query_service import _prepare_order_by_examples, OrderByQuery
+from _utils.sorting.services.order_by_query_service import _prepare_order_by_examples, OrderByQuery
 from fastapi.params import Query as QueryClass
 
 

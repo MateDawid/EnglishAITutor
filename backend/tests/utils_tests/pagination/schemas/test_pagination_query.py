@@ -1,7 +1,7 @@
 import pytest
 
-from utils.pagination.schemas import PaginationQuery
-from utils.pagination.schemas.pagination_query import MAX_RESULTS_PER_PAGE, DEFAULT_PAGE_SIZE
+from _utils.pagination.schemas import PaginationQuery
+from _utils.pagination.schemas.pagination_query import MAX_RESULTS_PER_PAGE, DEFAULT_PAGE_SIZE
 
 
 class TestPaginationQuerySchema:

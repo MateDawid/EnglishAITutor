@@ -2,11 +2,11 @@ import logging
 
 from enum import Enum
 
-from utils.database.utils import get_table_from_select_query, get_column_from_table
+from _utils.database.utils import get_table_from_select_query, get_column_from_table
 from sqlalchemy import Column
 from sqlalchemy import Enum as SQLEnum, String as SQLString
 
-from utils.types import SelectType
+from _utils.types import SelectType
 
 LOGGER = logging.getLogger(__name__)
 

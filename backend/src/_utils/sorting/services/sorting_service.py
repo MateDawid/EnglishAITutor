@@ -1,7 +1,7 @@
 from sqlalchemy import desc
 
-from utils.database.utils import get_table_from_select_query, get_column_from_table
-from utils.types import SelectType
+from _utils.database.utils import get_table_from_select_query, get_column_from_table
+from _utils.types import SelectType
 
 
 def _preprocess_field(field: str) -> str | None:

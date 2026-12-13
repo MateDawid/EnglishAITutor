@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.websockets import WebSocketDisconnect
 
 from auth.models import DbUser
-from config import settings
+from _config import settings
 from conversations.message_role import MessageRole
 from conversations.schemas import MessageSchema
 from conversations.services import conversation_websocket_service

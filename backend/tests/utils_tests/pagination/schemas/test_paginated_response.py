@@ -1,7 +1,7 @@
 import pytest
 from pydantic import BaseModel
 
-from utils.pagination.schemas import PaginatedResponse
+from _utils.pagination.schemas import PaginatedResponse
 
 
 class TestItemSchema(BaseModel):

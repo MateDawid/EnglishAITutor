@@ -1,5 +1,5 @@
 from sqlalchemy import FromClause, Column
-from utils.types import SelectType
+from _utils.types import SelectType
 
 
 def get_table_from_select_query(query: SelectType) -> FromClause:

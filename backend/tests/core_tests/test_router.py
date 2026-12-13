@@ -30,7 +30,7 @@ async def test_health_check_failure(client: AsyncClient, monkeypatch):
             detail="Database unavailable",
         )
 
-    monkeypatch.setattr("core.router.perform_healthcheck", mock_perform_healthcheck)
+    monkeypatch.setattr("healthcheck.router.perform_healthcheck", mock_perform_healthcheck)
 
     response = await client.get("/healthcheck")
 

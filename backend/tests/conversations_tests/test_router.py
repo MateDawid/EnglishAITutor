@@ -10,13 +10,13 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from auth.constants import ACCESS_TOKEN_COOKIE_NAME
 from auth.models import DbUser
 from auth.services.token_service import create_access_token
-from config import settings
+from _config import settings
 from conversations.message_role import MessageRole
 from conversations.models import DbConversation, DbMessage
 from conversations.services.conversation_websocket_service import MOCK_TUTOR_RESPONSE
 from factories.user import UserFactory
 from main import app
-from utils.database import get_db
+from _utils.database import get_db
 
 
 @pytest.fixture

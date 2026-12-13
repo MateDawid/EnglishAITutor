@@ -9,8 +9,8 @@ from auth.services.current_user_service import get_current_user_from_db
 from auth.services.csrf_service import create_csrf_token
 from factories.user import UserFactory
 from main import app
-from config import settings
-from utils.database import Base, get_db
+from _config import settings
+from _utils.database import Base, get_db
 
 pytest_plugins = ["anyio"]
 

@@ -1,7 +1,7 @@
 import pytest
 from main import app
 from httpx import AsyncClient
-from config import settings
+from _config import settings
 
 
 def test_app_metadata():

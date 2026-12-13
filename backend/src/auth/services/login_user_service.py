@@ -5,7 +5,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from utils.database import get_db
+from _utils.database import get_db
 from auth.models import DbUser
 from auth.services.token_service import verify_password
 from auth.services.exceptions import InvalidCredentialsException

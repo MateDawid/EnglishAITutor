@@ -8,7 +8,7 @@ from conversations.models import DbConversation
 from conversations.schemas import ConversationSchema
 from conversations.services.conversation_database_service import get_conversations_from_db
 from factories.user import UserFactory
-from utils.pagination import PaginatedResponse, PaginationQuery
+from _utils.pagination import PaginatedResponse, PaginationQuery
 
 
 @pytest.mark.asyncio

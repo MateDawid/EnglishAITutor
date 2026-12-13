@@ -2,7 +2,7 @@ import logging
 import uuid
 
 from auth.models import DbUser
-from config import settings
+from _config import settings
 from conversations.message_role import MessageRole
 from conversations.schemas import MessageCreateEvent
 from conversations.services.message_database_service import (

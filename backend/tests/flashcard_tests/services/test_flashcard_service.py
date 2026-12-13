@@ -9,7 +9,7 @@ from flashcards.models import DbUserRating
 from flashcards.models.db_flashcard import PartOfSpeech
 from flashcards.schemas import FlashcardSchema
 from flashcards.services.flashcard_service import get_flashcards_from_db, update_or_create_user_rating
-from utils.pagination.schemas import PaginationQuery, PaginatedResponse
+from _utils.pagination.schemas import PaginationQuery, PaginatedResponse
 from factories.flashcard import FlashcardFactory
 from factories.user_rating import UserRatingFactory
 

@@ -1,8 +1,8 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 
-from utils.pagination.schemas import PaginatedResponse, PaginationQuery
-from utils.types import SchemaType, SelectType
+from _utils.pagination.schemas import PaginatedResponse, PaginationQuery
+from _utils.types import SchemaType, SelectType
 
 
 async def _get_total_count(db: AsyncSession, query: SelectType) -> int:

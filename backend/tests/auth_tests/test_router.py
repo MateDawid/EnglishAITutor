@@ -14,7 +14,7 @@ from auth.constants import (
 from auth.models import DbUser
 from auth.services.csrf_service import verify_csrf_token
 from auth.services.token_service import create_access_token, hash_password
-from config import settings
+from _config import settings
 from factories.user import UserFactory
 
 

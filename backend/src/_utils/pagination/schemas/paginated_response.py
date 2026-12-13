@@ -2,7 +2,7 @@ from typing import Generic
 
 from pydantic import BaseModel, computed_field
 
-from utils.types import SchemaType
+from _utils.types import SchemaType
 
 
 class PaginatedResponse(BaseModel, Generic[SchemaType]):

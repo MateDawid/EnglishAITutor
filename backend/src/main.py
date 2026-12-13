@@ -6,15 +6,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 
-from logging_config import LOGGING_CONFIG
-from utils.database import engine
-from core.router import router as core_router
+from _config import LOGGING_CONFIG, settings
+from _utils.database import engine
+from healthcheck.router import router as healthcheck_router
 from auth.router import router as auth_router
 from auth.constants import CSRF_TOKEN_HEADER_NAME
 from auth.middleware import TrustedOriginCSRFMiddleware
 from flashcards.router import router as flashcards_router
 from conversations.router import router as conversations_router
-from config import settings
 
 logging.config.dictConfig(LOGGING_CONFIG)
 
@@ -43,7 +42,7 @@ app.add_middleware(
 )
 app.add_middleware(TrustedOriginCSRFMiddleware)
 
-app.include_router(core_router, prefix="", tags=["core"])
+app.include_router(healthcheck_router, prefix="/healthcheck", tags=["healthcheck"])
 app.include_router(auth_router, prefix="/auth", tags=["auth"])
 app.include_router(flashcards_router, prefix="/flashcards", tags=["flashcards"])
 app.include_router(conversations_router, prefix="/conversations", tags=["conversations"])

@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, MagicMock
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from core.services.healthcheck_service import perform_healthcheck
+from healthcheck.services.healthcheck_service import perform_healthcheck
 
 
 @pytest.mark.asyncio

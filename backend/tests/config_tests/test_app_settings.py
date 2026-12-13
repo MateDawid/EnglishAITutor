@@ -1,7 +1,7 @@
 import pytest
 from pydantic import SecretStr, ValidationError
 
-from config.app_settings import AppSettings
+from _config.app_settings import AppSettings
 
 
 @pytest.fixture

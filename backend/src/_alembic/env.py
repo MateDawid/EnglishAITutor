@@ -7,8 +7,8 @@ from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
-from config import settings
-from utils.database import Base
+from _config import settings
+from _utils.database import Base
 
 from auth.models import DbUser  # noqa: F401
 from conversations.models import DbConversation, DbMessage  # noqa: F401

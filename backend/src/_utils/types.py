@@ -3,7 +3,7 @@ from typing import TypeVar
 from pydantic import BaseModel
 from sqlalchemy import Select
 
-from utils.database import Base
+from _utils.database import Base
 
 
 SchemaType = TypeVar("SchemaType", bound=BaseModel)

@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from utils_tests.conftest import DbTestItem, EnumChoice
-from utils.filtering.services.filtering_service import (
+from _utils.filtering.services.filtering_service import (
     _is_exact_match,
     _filter_by_string_column,
     _filter_by_enum_column,
@@ -117,7 +117,7 @@ class TestFilterByColumnFunction:
     Tests for filter_by_column function.
     """
 
-    @patch("utils.filtering.services.filtering_service._filter_by_string_column")
+    @patch("_utils.filtering.services.filtering_service._filter_by_string_column")
     def test_filter_by_column_with_string_column(self, mock_filter_by_string):
         """
         GIVEN: A query, string column, and string value.
@@ -134,7 +134,7 @@ class TestFilterByColumnFunction:
 
         mock_filter_by_string.assert_called_once_with(query, column, filter_value)
 
-    @patch("utils.filtering.services.filtering_service._filter_by_enum_column")
+    @patch("_utils.filtering.services.filtering_service._filter_by_enum_column")
     def test_filter_by_column_with_enum_column(self, mock_filter_by_enum):
         """
         GIVEN: A query, enum column, and enum value.

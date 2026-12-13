@@ -9,7 +9,7 @@ from auth.services.token_service import (
     verify_password,
 )
 from auth.constants import ACCESS_TOKEN_EXPIRE_SECONDS
-from config import settings
+from _config import settings
 
 
 class TestHashPasswordFunction:
@@ -167,11 +167,7 @@ class TestCreateAccessTokenFunction:
 
         remaining_seconds = payload["exp"] - datetime.now(UTC).timestamp()
 
-        assert (
-            ACCESS_TOKEN_EXPIRE_SECONDS - 1
-            <= remaining_seconds
-            <= ACCESS_TOKEN_EXPIRE_SECONDS
-        )
+        assert ACCESS_TOKEN_EXPIRE_SECONDS - 1 <= remaining_seconds <= ACCESS_TOKEN_EXPIRE_SECONDS
 
 
 class TestVerifyAccessTokenFunction:
