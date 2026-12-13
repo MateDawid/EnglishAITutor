@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import select, Column
 
 from _utils.database.utils import get_table_from_select_query, get_column_from_table
-from utils_tests.conftest import DbTestItem
+from tests._utils.conftest import DbTestItem
 
 
 class TestGetTableFromSelectQueryFunction:
