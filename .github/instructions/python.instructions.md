@@ -3,9 +3,9 @@ applyTo: "**/*.py, !**/test_*.py, !**/*_test.py, !**/tests/**"
 description: "Use when creating or updating Python code."
 ---
 
-# Writing code
+# Writing Python code
 
-Follow every rule below when creating or updating Python code, in addition to the general code rules.
+Follow every rule below when creating or updating Python code, in addition to the base code and relevant backend instructions.
 
 ## Golden Rules (Python-specific)
 

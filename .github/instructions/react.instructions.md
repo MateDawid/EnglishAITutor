@@ -5,7 +5,7 @@ description: "Use when creating or updating React code."
 
 # Writing React code
 
-Follow every rule below when creating or updating React code, in addition to the general and TypeScript rules.
+Follow every rule below when creating or updating React code, in addition to the base code, frontend structure, and TypeScript rules.
 
 ## Golden Rules (React-specific)
 

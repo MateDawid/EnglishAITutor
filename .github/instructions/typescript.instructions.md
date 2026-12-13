@@ -3,7 +3,9 @@ applyTo: "**/*.{ts,tsx}, !**/*.test.{ts,tsx}, !**/*.spec.{ts,tsx}"
 description: "Use when creating or updating TypeScript code."
 ---
 
-# Writing TypeScript code to the general code rules.
+# Writing TypeScript code
+
+Follow these rules in addition to the base code and relevant backend or frontend instructions.
 
 ## Golden Rules (TypeScript-specific)
 
