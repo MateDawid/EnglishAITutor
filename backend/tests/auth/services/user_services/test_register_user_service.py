@@ -15,7 +15,7 @@ from auth.services.register_user_service import (
     register_user,
     validate_user_email_uniqueness,
 )
-from factories.user import UserFactory
+from tests.__test_utils.factories.user import UserFactory
 
 
 @pytest.mark.asyncio

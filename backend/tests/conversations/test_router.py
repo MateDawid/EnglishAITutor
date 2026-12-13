@@ -14,7 +14,7 @@ from _config import settings
 from conversations.message_role import MessageRole
 from conversations.models import DbConversation, DbMessage
 from conversations.services.conversation_websocket_service import MOCK_TUTOR_RESPONSE
-from factories.user import UserFactory
+from tests.__test_utils.factories.user import UserFactory
 from main import app
 from _utils.database import get_db
 

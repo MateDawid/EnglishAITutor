@@ -7,8 +7,8 @@ from auth.models import DbUser
 from flashcards.enums import DatabaseRating
 from flashcards.models import DbUserRating
 from flashcards.models.db_flashcard import PartOfSpeech
-from factories.flashcard import FlashcardFactory
-from factories.user_rating import UserRatingFactory
+from tests.__test_utils.factories.flashcard import FlashcardFactory
+from tests.__test_utils.factories.user_rating import UserRatingFactory
 
 
 @pytest.mark.asyncio

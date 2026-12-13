@@ -14,7 +14,7 @@ from auth.services.exceptions import (
     InvalidTokenException,
     UserNotFoundException,
 )
-from factories.user import UserFactory
+from tests.__test_utils.factories.user import UserFactory
 
 
 class TestGetUserIdFromTokenFunction:

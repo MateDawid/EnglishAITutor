@@ -8,7 +8,7 @@ from auth.services.login_user_service import (
     get_user_from_db_by_email,
     login_user,
 )
-from factories.user import UserFactory
+from tests.__test_utils.factories.user import UserFactory
 
 
 @pytest.mark.asyncio

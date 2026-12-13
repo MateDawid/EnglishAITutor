@@ -2,8 +2,8 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.models import DbUser
-from factories.flashcard import FlashcardFactory
-from factories.user_rating import UserRatingFactory
+from tests.__test_utils.factories.flashcard import FlashcardFactory
+from tests.__test_utils.factories.user_rating import UserRatingFactory
 from flashcards.enums import DatabaseRating
 from flashcards.services.learning_session_service.flashcard_limits import MAX_CARDS
 from flashcards.services.learning_session_service.service import get_learning_session_from_db

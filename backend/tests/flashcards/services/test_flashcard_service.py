@@ -3,15 +3,15 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.models import DbUser
-from factories.user import UserFactory
+from tests.__test_utils.factories.user import UserFactory
 from flashcards.enums import DatabaseRating, RatingFilter
 from flashcards.models import DbUserRating
 from flashcards.models.db_flashcard import PartOfSpeech
 from flashcards.schemas import FlashcardSchema
 from flashcards.services.flashcard_service import get_flashcards_from_db, update_or_create_user_rating
 from _utils.pagination.schemas import PaginationQuery, PaginatedResponse
-from factories.flashcard import FlashcardFactory
-from factories.user_rating import UserRatingFactory
+from tests.__test_utils.factories.flashcard import FlashcardFactory
+from tests.__test_utils.factories.user_rating import UserRatingFactory
 
 
 @pytest.mark.asyncio

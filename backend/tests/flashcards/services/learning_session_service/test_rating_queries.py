@@ -3,8 +3,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.models import DbUser
-from factories.flashcard import FlashcardFactory
-from factories.user_rating import UserRatingFactory
+from tests.__test_utils.factories.flashcard import FlashcardFactory
+from tests.__test_utils.factories.user_rating import UserRatingFactory
 from flashcards.enums import DatabaseRating
 from flashcards.models import DbFlashcard
 from flashcards.services.learning_session_service.rating_queries import (

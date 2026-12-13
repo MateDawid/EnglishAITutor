@@ -7,7 +7,7 @@ from auth.models import DbUser
 from conversations.models import DbConversation
 from conversations.schemas import ConversationSchema
 from conversations.services.conversation_database_service import get_conversations_from_db
-from factories.user import UserFactory
+from tests.__test_utils.factories.user import UserFactory
 from _utils.pagination import PaginatedResponse, PaginationQuery
 
 
