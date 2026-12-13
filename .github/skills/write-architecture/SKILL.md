@@ -8,6 +8,8 @@ argument-hint: "Describe the application or feature to document"
 
 Create or update concise, implementation-oriented architecture documentation through an interactive, approval-based workflow. Ask questions and get agreement at each design stage; do not silently make product or architecture decisions for the user.
 
+Read [EXAMPLE.md](EXAMPLE.md) as a reference for document structure, level of detail, examples, and diagrams. Adapt it to the user's requirements and existing repository conventions; do not assume its domain, technologies, or decisions apply.
+
 ## Workflow
 
 1. **Inspect the repository and documentation**

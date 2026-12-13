@@ -12,8 +12,8 @@ from conversations.services import (
 )
 from fastapi import APIRouter, Depends, WebSocket, status
 from sqlalchemy.ext.asyncio import AsyncSession
-from utils.database import get_db
-from utils.pagination import PaginatedResponse, PaginationQuery
+from _utils.database import get_db
+from _utils.pagination import PaginatedResponse, PaginationQuery
 
 router = APIRouter()
 

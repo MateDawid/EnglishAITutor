@@ -1,8 +1,8 @@
 import { ChatConversationList, type ChatConversationListProps } from '@mui/x-chat';
 import { useChatStore, useConversations } from '@mui/x-chat/core';
 import { useEffect, useRef, useState, type ReactElement, type UIEvent } from 'react';
-import client from '../../core/apiClient';
-import { useAlertContext } from '../../core/store/AlertContext';
+import client from '@/_shared/clients/apiClient';
+import { useAlertContext } from '@/_shared/store/AlertContext';
 import {
   getConversationPageSize,
   toChatConversations,

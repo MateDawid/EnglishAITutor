@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import type { JSX } from "react";
 import { Box } from "@mui/material";
 import { StyledPagination, StyledPaginationItem } from "./LearningSessionModal.styles";
-import apiClient from "../../../core/apiClient";
-import { useAlertContext } from "../../../core/store/AlertContext";
-import type { Flashcard } from "../../types";
-import { StyledModal } from "../styles";
+import apiClient from "@/_shared/clients/apiClient";
+import { useAlertContext } from "@/_shared/store/AlertContext";
+import type { Flashcard } from "@/flashcards/types";
+import { StyledModal } from "@/flashcards/styles";
 import FlashcardPaper from "./FlashcardPaper";
 import type { FlashcardHandleCloseArgs } from "./types";
 

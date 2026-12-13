@@ -4,7 +4,7 @@ import jwt
 from pwdlib import PasswordHash
 
 from auth.constants import ACCESS_TOKEN_EXPIRE_SECONDS
-from config import settings
+from _config import settings
 
 password_hash = PasswordHash.recommended()
 

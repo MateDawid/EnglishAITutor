@@ -1,10 +1,10 @@
-import { PaperBack, CardBox, HeaderTypography, MeaningBox, MeaningTypography, StyledChip, WordBox } from "../styles";
-import type { Flashcard } from "../../types";
+import { PaperBack, CardBox, HeaderTypography, MeaningBox, MeaningTypography, StyledChip, WordBox } from "@/flashcards/styles";
+import type { Flashcard } from "@/flashcards/types";
 import type { JSX } from "react";
-import type { FlashcardRatingValue } from "../../../flashcards/constants";
+import type { FlashcardRatingValue } from "@/flashcards/constants";
 import ExampleBox from "./ExampleBox";
 import RatingBox from "./RatingBox";
-import apiClient from "../../../core/apiClient";
+import apiClient from "@/_shared/clients/apiClient";
 import type { FlashcardHandleCloseArgs } from "./types";
 
 type FlashcardBackProps = {

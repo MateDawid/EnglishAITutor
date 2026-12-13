@@ -8,7 +8,7 @@ from auth.models import DbUser
 from conversations.message_role import MessageRole
 from conversations.models import DbConversation, DbMessage
 from conversations.schemas import MessageSchema
-from utils.pagination import PaginatedResponse, PaginationQuery, get_paginated_response
+from _utils.pagination import PaginatedResponse, PaginationQuery, get_paginated_response
 
 
 async def get_messages_from_db(

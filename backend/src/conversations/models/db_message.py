@@ -6,7 +6,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from conversations.message_role import MessageRole
-from utils.database import Base
+from _utils.database import Base
 
 
 class DbMessage(Base):

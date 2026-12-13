@@ -1,12 +1,13 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
   plugins: [react()],
   test: {
     globals: true,
     environment: 'happy-dom',
-    setupFiles: './testsSetup.ts',
+    setupFiles: './tests/__test_utils/setup.ts',
     server: {
       deps: {
         inline: [
@@ -29,6 +30,15 @@ export default defineConfig({
     },
   },
   resolve: {
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      {
+        find: /^react-transition-group\/TransitionGroupContext$/,
+        replacement: fileURLToPath(
+          new URL('./node_modules/react-transition-group/cjs/TransitionGroupContext.js', import.meta.url)
+        ),
+      },
+    ],
     mainFields: ['module', 'main'],
     conditions: ['import', 'module', 'browser', 'default'],
   },

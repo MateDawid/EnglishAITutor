@@ -1,5 +1,5 @@
 import { styled } from '@mui/material/styles';
-import { StyledPaper } from '../../styles';
+import { StyledPaper } from '@/_shared/styles';
 
 export const FlashcardsPaper = styled(StyledPaper)(({ theme }) => ({
   // padding: 16,

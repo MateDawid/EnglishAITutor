@@ -4,8 +4,8 @@ import { Container } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import AppRegistrationOutlinedIcon from '@mui/icons-material/AppRegistrationOutlined';
 import { navigateToHomeIfAuthenticated } from './utils';
-import { StyledAlert, StyledAppTitleTypography, StyledAvatar, StyledButton, StyledForm, StyledPageTitleTypography, StyledPaper, StyledRedirectTypography, StyledTextField } from './styles';
-import { useAlertContext } from '../../core/store/AlertContext';
+import { StyledAlert, StyledAppTitleTypography, StyledAvatar, StyledButton, StyledForm, StyledPageTitleTypography, StyledPaper, StyledRedirectTypography, StyledTextField } from './AuthPage.styles';
+import { useAlertContext } from '@/_shared/store/AlertContext';
 import { getErrorMessage, registerUser, type ApiErrorResponse, type RegisterFormData } from '../services/RegisterService';
 
 

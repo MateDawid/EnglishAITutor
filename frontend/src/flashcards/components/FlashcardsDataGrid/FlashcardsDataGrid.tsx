@@ -5,9 +5,9 @@ import { StyledBox, StyledDataGrid } from './FlashcardsDataGrid.styles';
 import type { GridPaginationModel, GridSortModel, GridFilterModel } from '@mui/x-data-grid';
 import { formatSortModel } from './FlashcardsDataGrid.sorting';
 import { COLUMNS } from './FlashcardsDataGrid.columns';
-import { useAlertContext } from '../../../core/store/AlertContext';
-import apiClient from '../../../core/apiClient';
-import type { Flashcard } from '../../types';
+import { useAlertContext } from '@/_shared/store/AlertContext';
+import apiClient from '@/_shared/clients/apiClient';
+import type { Flashcard } from '@/flashcards/types';
 import { SingleFlashcardModal } from '../Modals';
 
 /**

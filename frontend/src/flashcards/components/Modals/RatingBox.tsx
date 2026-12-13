@@ -1,8 +1,8 @@
 import type { JSX } from "@emotion/react/jsx-dev-runtime";
 import { Typography } from "@mui/material";
 import { StyledRatingBox, ButtonsBox, EasyButton, MediumButton, HardButton } from "./RatingBox.styles";
-import { FlashcardRating } from "../../constants";
-import type { FlashcardRatingValue } from "../../constants";
+import { FlashcardRating } from "@/flashcards/constants";
+import type { FlashcardRatingValue } from "@/flashcards/constants";
 
 type RatingBoxProps = {
     handleRate: (rating: FlashcardRatingValue) => void;

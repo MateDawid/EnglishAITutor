@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-import type { Flashcard } from '../../types';
+import type { Flashcard } from '@/flashcards/types';
 import type { JSX } from 'react';
-import { StyledModal } from '../styles';
+import { StyledModal } from '@/flashcards/styles';
 import FlashcardPaper from './FlashcardPaper';
 
 export type SingleFlashcardModalProps = {
