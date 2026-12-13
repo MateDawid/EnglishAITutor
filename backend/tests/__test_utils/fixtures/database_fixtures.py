@@ -1,16 +1,10 @@
 import pytest
-from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine, AsyncEngine
 from typing import AsyncGenerator
 from sqlalchemy.pool import NullPool
 
-from auth.models import DbUser
-from auth.services.current_user_service import get_current_user_from_db
-from auth.services.csrf_service import create_csrf_token
-from tests.__test_utils.factories.user import UserFactory
-from main import app
 from _config import settings
-from _utils.database import Base, get_db
+from _utils.database import Base
 
 
 @pytest.fixture(scope="session")
@@ -93,88 +87,3 @@ async def db_session(
             await session.close()
             await trans.rollback()
             await conn.close()
-
-
-@pytest.fixture
-async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient]:
-    """
-    Creates an HTTP client configured to use the test application.
-
-    The application's database dependency is overridden so all requests
-    use the test database session provided by the fixture.
-
-    Args:
-        db_session: The database session used during the test.
-
-    Yields:
-        AsyncClient: An HTTPX asynchronous client for interacting with the FastAPI application.
-    """
-
-    async def override_get_db():
-        yield db_session
-
-    app.dependency_overrides[get_db] = override_get_db
-
-    async with AsyncClient(
-        transport=ASGITransport(app=app),
-        base_url="https://test",
-        headers={
-            "Origin": settings.trusted_frontend_origins[0],
-            "X-CSRF-Token": create_csrf_token(),
-        },
-    ) as client:
-        yield client
-
-    app.dependency_overrides.clear()
-
-
-@pytest.fixture
-async def test_user(db_session: AsyncSession) -> DbUser:
-    """
-    Creates test DbUser in the database.
-
-    Args:
-        db_session (AsyncSession): The database session used during the test.
-
-    Returns:
-        DbUser: Created test user.
-    """
-    UserFactory._meta.sqlalchemy_session = db_session
-
-    user = UserFactory.build(
-        email="test@example.com",
-    )
-
-    db_session.add(user)
-    await db_session.commit()
-    await db_session.refresh(user)
-
-    return user
-
-
-@pytest.fixture
-async def authenticated_client(
-    client: AsyncClient,
-    test_user: DbUser,
-):
-    """
-    Creates an authenticated HTTP client for testing.
-
-    The client's authentication is overridden to always use the provided test user.
-
-    Args:
-        client (AsyncClient): The HTTP client used during the test.
-        test_user (DbUser): The test user to authenticate as.
-
-    Yields:
-        AsyncClient: An authenticated HTTP client.
-    """
-
-    async def override_get_current_user():
-        return test_user
-
-    app.dependency_overrides[get_current_user_from_db] = override_get_current_user
-
-    yield client
-
-    app.dependency_overrides.pop(get_current_user_from_db, None)
