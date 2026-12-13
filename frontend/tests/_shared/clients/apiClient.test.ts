@@ -42,7 +42,7 @@ vi.mock('axios', () => ({
   },
 }));
 
-import client from './apiClient';
+import client from '@/_shared/clients/apiClient';
 
 describe('apiClient interceptors', () => {
   beforeEach(() => {

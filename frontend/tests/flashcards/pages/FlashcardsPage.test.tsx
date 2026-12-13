@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import FlashcardsPage from './FlashcardsPage';
+import FlashcardsPage from '@/flashcards/pages/FlashcardsPage';
 
-vi.mock('../components/FlashcardsDataGrid', () => ({
+vi.mock('@/flashcards/components/FlashcardsDataGrid', () => ({
   FlashcardsDataGrid: () => <div data-testid="flashcards-data-grid" />,
 }));
 

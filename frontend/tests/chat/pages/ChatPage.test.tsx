@@ -6,7 +6,7 @@ const { getMock } = vi.hoisted(() => ({
   getMock: vi.fn(),
 }));
 
-vi.mock('../../core/apiClient', () => ({
+vi.mock('@/_shared/clients/apiClient', () => ({
   default: { get: getMock },
 }));
 
@@ -39,15 +39,15 @@ vi.mock('@mui/x-chat/headless', () => ({
   ),
 }));
 
-vi.mock('../components/ConversationsList', () => ({
+vi.mock('@/chat/components/ConversationsList', () => ({
   ConversationsList: () => null,
 }));
 
-vi.mock('../components/ConversationPanel', () => ({
+vi.mock('@/chat/components/ConversationPanel', () => ({
   ConversationPanel: () => null,
 }));
 
-import ChatPage from './ChatPage';
+import ChatPage from '@/chat/pages/ChatPage';
 
 describe('ChatPage', () => {
   const originalInnerHeight = window.innerHeight;

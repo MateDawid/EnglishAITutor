@@ -3,12 +3,13 @@ import './App.css';
 import ChatPage from './chat/pages/ChatPage';
 
 import { ThemeProvider } from '@mui/material/styles';
-import { BasePage, HomePage } from './core/pages';
+import { BasePage } from './_shared/pages/BasePage';
+import { HomePage } from './_shared/pages/HomePage';
 import FlashcardsPage from './flashcards/pages/FlashcardsPage';
-import { theme } from './core/theme';
+import { theme } from './_shared/theme';
 import LoginPage from './auth/pages/LoginPage';
 import RegisterPage from './auth/pages/RegisterPage';
-import { AlertProvider } from './core/store/AlertContext';
+import { AlertProvider } from './_shared/store/AlertContext';
 
 
 /**
@@ -29,7 +30,6 @@ function App() {
             <Route path="flashcards" element={<FlashcardsPage />} />
             <Route path="chat*" element={<ChatPage />} />
             <Route path="*" element={<div>404 Not Found</div>} />
-
           </Route>
         </Routes>
       </AlertProvider>

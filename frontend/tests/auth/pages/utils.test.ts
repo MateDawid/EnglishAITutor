@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { navigateToHomeIfAuthenticated } from './utils';
-import { isAuthenticated } from '../services/LoginService';
+import { navigateToHomeIfAuthenticated } from '@/auth/pages/utils';
+import { isAuthenticated } from '@/auth/services/LoginService';
 
-vi.mock('../services/LoginService', () => ({
+vi.mock('@/auth/services/LoginService', () => ({
   isAuthenticated: vi.fn(),
 }));
 

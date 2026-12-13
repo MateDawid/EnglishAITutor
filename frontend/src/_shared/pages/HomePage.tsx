@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { StyledDivider, StyledPaper, StyledTypography } from "../../styles";
+import { StyledDivider, StyledPaper, StyledTypography } from "@/_shared/styles";
 import { StyledHomePageBox } from "./HomePage.styles";
 import Button from "@mui/material/Button";
-import { LearningSessionModal } from "../../flashcards/components/Modals";
+import { LearningSessionModal } from "@/flashcards/components/Modals";
 
 /**
  * HomePage component displays home page of application.

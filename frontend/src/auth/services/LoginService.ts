@@ -1,5 +1,5 @@
 import axios from "axios";
-import apiClient from "../../core/apiClient";
+import apiClient from "@/_shared/clients/apiClient";
 
 /**
  * Type definition for the login form data.

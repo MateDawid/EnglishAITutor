@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { BasePage } from './BasePage';
-import { isAuthenticated } from '../../auth/services/LoginService';
-import { useAlertContext } from '../store/AlertContext';
+import { BasePage } from '@/_shared/pages/BasePage';
+import { isAuthenticated } from '@/auth/services/LoginService';
+import { useAlertContext } from '@/_shared/store/AlertContext';
 
 const mockNavigate = vi.fn();
 const mockSetAlert = vi.fn();
@@ -12,15 +12,15 @@ vi.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
 }));
 
-vi.mock('../components/Navbar', () => ({
+vi.mock('@/_shared/components/Navbar', () => ({
   Navbar: () => <div data-testid="navbar" />,
 }));
 
-vi.mock('../../auth/services/LoginService', () => ({
+vi.mock('@/auth/services/LoginService', () => ({
   isAuthenticated: vi.fn(),
 }));
 
-vi.mock('../store/AlertContext', () => ({
+vi.mock('@/_shared/store/AlertContext', () => ({
   useAlertContext: vi.fn(),
 }));
 

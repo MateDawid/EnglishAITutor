@@ -1,0 +1,52 @@
+import { useState } from 'react';
+
+import type { Flashcard } from '@/flashcards/types';
+import type { JSX } from 'react';
+import { StyledModal } from '@/flashcards/styles';
+import FlashcardPaper from './FlashcardPaper';
+
+export type SingleFlashcardModalProps = {
+    flashcard: Flashcard;
+    open: boolean;
+    setOpen: (open: boolean) => void;
+    setRefreshTimestamp: (timestamp: number | null) => void;
+};
+
+/**
+ * SingleFlashcardModal component for displaying a single flashcard in a modal.
+ * @param {object} props
+ * @param {Flashcard} props.flashcard - The flashcard data to be displayed in the modal.
+ * @param {boolean} props.open - Flag indicating if modal is opened.
+ * @param {function} props.setOpen - Setter for open flag.
+ * @param {function} props.setRefreshTimestamp - Setter for refresh timestamp.
+ */
+const SingleFlashcardModal = ({
+    flashcard,
+    open,
+    setOpen,
+    setRefreshTimestamp,
+}: SingleFlashcardModalProps): JSX.Element => {
+    const [cardReversed, setCardReversed] = useState(false);
+
+    const handleClose = () => {
+        setOpen(false);
+        setCardReversed(false);
+    }
+
+    return (
+        <StyledModal
+            open={open}
+            onClose={handleClose}
+        >
+            <FlashcardPaper
+                flashcard={flashcard}
+                cardReversed={cardReversed}
+                setCardReversed={setCardReversed}
+                setRefreshTimestamp={setRefreshTimestamp}
+                handleClose={handleClose}
+            />
+        </StyledModal>
+    );
+};
+
+export default SingleFlashcardModal;

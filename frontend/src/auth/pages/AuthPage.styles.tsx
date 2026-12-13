@@ -1,6 +1,6 @@
 import { Typography, Avatar, Alert, Button, TextField, Paper } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { theme } from '../../core/theme';
+import { theme } from '@/_shared/theme';
 
 export const StyledPaper = styled(Paper)(({ theme }) => ({
     marginTop: 24,

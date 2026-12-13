@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import apiClient from '../../core/apiClient';
-import { getErrorMessage, registerUser, type RegisterFormData } from './RegisterService';
-import type { ApiErrorResponse } from './RegisterService';
+import apiClient from '@/_shared/clients/apiClient';
+import { getErrorMessage, registerUser, type RegisterFormData } from '@/auth/services/RegisterService';
+import type { ApiErrorResponse } from '@/auth/services/RegisterService';
 
-vi.mock('../../core/apiClient', () => ({
+vi.mock('@/_shared/clients/apiClient', () => ({
   default: {
     post: vi.fn(),
   },

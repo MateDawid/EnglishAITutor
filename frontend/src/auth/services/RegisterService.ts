@@ -1,5 +1,5 @@
 import { AxiosError } from 'axios';
-import apiClient from '../../core/apiClient';
+import apiClient from '@/_shared/clients/apiClient';
 
 /**
  * Type definition for the registration form data.

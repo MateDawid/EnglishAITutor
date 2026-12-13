@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import apiClient from '../../core/apiClient';
-import { isAuthenticated, loginUser, logoutUser, type LoginFormData } from './LoginService';
+import apiClient from '@/_shared/clients/apiClient';
+import { isAuthenticated, loginUser, logoutUser, type LoginFormData } from '@/auth/services/LoginService';
 
-vi.mock('../../core/apiClient', () => ({
+vi.mock('@/_shared/clients/apiClient', () => ({
   default: {
     get: vi.fn(),
     post: vi.fn(),
