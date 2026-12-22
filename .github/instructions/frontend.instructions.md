@@ -1,56 +1,30 @@
 ---
-applyTo: "**/*.{ts,tsx}, !**/*.test.{ts,tsx}, !**/*.spec.{ts,tsx}"
+applyTo: "frontend/src/**"
 description: "Use for frontend feature and shared structure."
 ---
 
 # Frontend structure
 
-Organize frontend code primarily by the main client URL segment or user-facing feature, not by backend endpoint.
+Use [the canonical codebase structure](../../docs/codebase-structure.md) for
+the physical layout. This instruction states placement rules that must be
+followed for frontend source changes.
 
-- Keep feature-specific pages, components, hooks, services, styles, types, and tests together under the matching route or feature folder. Store feature-level types and constants in direct `types.ts` and `constants.ts` files.
-- Use flat feature directories by responsibility: `account/pages/`, `account/components/`, `account/hooks/`, `account/services/`, and `account/types/` when needed.
-- Place page-local components in `account/components/` or another feature component subdirectory when they belong to a page; do not nest components under `pages/<Page>/components/`.
-- Put components reused across multiple pages or routes in `_shared/components/`.
-- Put reusable hooks in `_shared/hooks/`.
-- Put API or other HTTP clients in `_shared/clients/`.
-- Put cross-feature pure utilities in `_shared/utils/`.
-- Export grouped components through an `index.tsx` barrel in both page-local and shared component directories.
-- Prefix cross-route shared directories with `_`.
-- Separate component implementation, styling, and feature-specific utilities when the project structure calls for it.
-
-## Example structure
-
-```text
-frontend/src/
-  account/
-    pages/
-      ProfilePage.tsx
-      ProfilePage.styles.tsx
-    components/
-      ProfileForm/
-        index.tsx
-        ProfileForm.tsx
-        ProfileForm.styles.tsx
-    hooks/
-      useProfile.ts
-    services/
-      ProfileService.ts
-    types.ts
-    constants.ts
-  _shared/
-    clients/
-      apiClient.ts
-    hooks/
-      useDebouncedValue.ts
-    utils/
-      formatDate.ts
-    components/
-      ConfirmDialog/
-        index.tsx
-        ConfirmDialog.tsx
-        ConfirmDialog.styles.tsx
-      Navbar/
-        index.tsx
-        Navbar.tsx
-        Navbar.styles.tsx
-```
+- Inspect the nearest analogous frontend feature and test before creating files.
+- Organize source primarily by main URL segment or route feature.
+- Non-underscore top-level directories under `frontend/src` correspond to main
+  URL segments. For example, `auth` owns `/auth/...`, `chat` owns `/chat/...`,
+  and `flashcards` owns `/flashcards/...`.
+- `_shared` is a reserved application-wide namespace, not a route or feature
+  root. Do not create or infer a `/shared` URL segment from it.
+- Keep feature-local pages, components, services, styles, and types with that
+  feature. Separate responsibilities when supported by the established analogue.
+- Put code used across route features in `_shared` only when it is genuinely
+  shared or application-wide.
+- Put API/HTTP clients in `_shared/clients` unless an established feature-local
+  service is the project convention.
+- Put frontend tests under `frontend/tests` according to the frontend test
+  instruction; this instruction applies to source files, not test placement.
+- Do not create a top-level feature solely to mirror a backend endpoint or to
+  match an example tree.
+- If placement is ambiguous and no established analogue exists, stop and ask
+  rather than inventing a parallel convention.

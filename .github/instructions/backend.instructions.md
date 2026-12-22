@@ -1,49 +1,30 @@
 ---
-applyTo: "**/*.{py,js,mjs}, !**/*.test.{py,js,mjs}, !**/*.spec.{py,js,mjs}, !**/test_*.py, !**/*_test.py, !**/tests/**, !**/__tests__/**"
-description: "Use for backend structure in Python or JavaScript projects."
+applyTo: "backend/src/**"
+description: "Use for backend structure and placement."
 ---
 
 # Backend structure
 
-Organize backend code primarily by API branch.
+Use [the canonical codebase structure](../../docs/codebase-structure.md) for
+the physical layout. This instruction states placement rules that must be
+followed for backend changes.
 
-- Top-level endpoint folders should correspond to main URL branches.
-- Shared, configuration, infrastructure, and tooling folders should be visibly separate from endpoint folders.
-- Within an endpoint feature, separate routers or handlers, models, schemas or types, services, and feature-specific utilities according to responsibility.
-- Keep shared infrastructure in a shared directory rather than mixing it into endpoint folders.
-- When a framework or configuration depends on a directory name, update its configuration if the directory is renamed.
-- Do not organize endpoint code primarily by framework layer across the whole backend.
-
-## Example structure
-
-```text
-backend/src/
-  users/                  # API branch for /users
-    router.py              # HTTP routes, validation, dependencies, and response wiring
-    models/
-      db_user.py           # SQLAlchemy/database representation of a user
-    schemas/
-      user_create_schema.py    # Input contract for creating a user
-      user_retrieve_schema.py  # Output contract for retrieving a user
-    services/
-      create_user_service.py   # Business logic for creating users
-      retrieve_user_service/
-        service.py        # Orchestrates user retrieval
-        filters.py        # Feature-specific filtering rules
-        sorting.py        # Feature-specific sorting rules
-  healthcheck/            # API branch for /healthcheck
-    router.py              # Healthcheck route and dependency wiring
-    services/
-      healthcheck_service.py # Checks required application dependencies
-  _config/                # Shared application configuration
-    app_settings.py       # Environment, settings, and configuration exports
-  _utils/                 # Shared infrastructure used across API branches
-    database/
-      get_db_service.py   # Database session and dependency setup
-    pagination/
-      pagination_service.py # Shared pagination behavior
-  _alembic/               # Database migration tooling
-    env.py                # Configures Alembic and target metadata
-    versions/
-      20260101_add_users.py # One versioned database migration
-```
+- Inspect the nearest analogous backend feature and test before creating files.
+- Organize application code primarily by feature/API or domain branch.
+- Non-underscore top-level feature directories under `backend/src` correspond
+  to API/domain branches; do not create repository-wide `routers/`, `models/`,
+  `schemas/`, or `services/` packages merely to collect files by framework layer.
+- Within a feature, add responsibility directories only when supported by the
+  established analogue and the feature's actual responsibilities.
+- `_config`, `_utils`, and `_alembic` are reserved shared/tooling namespaces,
+  not API branches.
+- Put shared infrastructure in an established shared namespace, not in a feature
+  and not in framework-layer folders across features.
+- Put Alembic changes in the configured migration layout documented in the
+  canonical structure.
+- Put tests under `backend/tests` according to the backend test instruction.
+- If framework configuration depends on a directory name, update that
+  configuration when the directory is renamed.
+- Do not broaden or reorganize unrelated code to fit an example.
+- If placement is ambiguous and no established analogue exists, stop and ask
+  rather than inventing a parallel convention.

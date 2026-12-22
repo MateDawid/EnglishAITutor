@@ -1,12 +1,19 @@
 ---
-applyTo: "**/*.test.{ts,tsx}, **/*.spec.{ts,tsx}"
+applyTo: "frontend/tests/**"
 description: "Use for shared frontend test structure and conventions."
 ---
 
 # Frontend test structure
 
+- Add or update tests when implementation changes behavior or a task fixes
+  behavior that lacks coverage.
+- Do not rewrite existing tests merely to make an implementation pass or to
+  change intended behavior without an explicit behavior change request.
+- Preserve existing test conventions and stop at the approved test scope.
 - Mirror the frontend source feature structure in a separate test directory, without putting `_tests` suffixes on feature folders.
-- Place tests under flat mirrored feature directories, for example `tests/account/pages/ProfilePage.test.tsx`, `tests/account/components/ProfileForm.test.tsx`, or `tests/account/hooks/useProfile.test.ts`.
+- Place tests under mirrored feature directories, for example
+  `frontend/tests/auth/pages/LoginPage.test.tsx` or
+  `frontend/tests/chat/components/ChatBox.test.tsx`.
 - Put shared test setup and fixtures in `tests/__test_utils/` or the project's equivalent shared test location.
 - Keep feature-specific test helpers close to the feature tests that use them.
 - Reuse shared test setup instead of copying large setup blocks across test files.
@@ -19,28 +26,17 @@ description: "Use for shared frontend test structure and conventions."
 
 ```text
 frontend/tests/
-  account/
+  auth/
     pages/
-      ProfilePage.test.tsx
-    components/
-      ProfileForm.test.tsx
-    hooks/
-      useProfile.test.ts
+      LoginPage.test.tsx
   __test_utils/
     test_utils/
       renderWithProviders.tsx
       mockStorage.ts
 
 frontend/src/
-  account/
+  auth/
     pages/
-      ProfilePage.tsx
-      ProfilePage.styles.tsx
-    components/
-      ProfileForm/
-        index.tsx
-        ProfileForm.tsx
-        ProfileForm.styles.tsx
-    hooks/
-      useProfile.ts
+      LoginPage.tsx
+      LoginPage.styles.tsx
 ```

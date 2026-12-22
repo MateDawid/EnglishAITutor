@@ -1,17 +1,22 @@
 ---
-applyTo: "**/{test_*.py,*_test.py,*.test.js,*.spec.js,*.test.mjs,*.spec.mjs}"
+applyTo: "backend/tests/**"
 description: "Use for backend test structure across Python and JavaScript."
 ---
 
 # Backend test structure
 
-Mirror the backend source top-level structure under `tests` directory.
+Mirror the backend source top-level structure under `backend/tests`.
 
-- Put `src/users/` tests under `tests/users/`.
-- Put `src/_utils/` tests under `tests/_utils/`.
-- Put `src/healthcheck/` tests under `tests/healthcheck/`.
+- Add or update tests when implementation changes behavior or a task fixes
+  behavior that lacks coverage.
+- Do not rewrite existing tests merely to make an implementation pass or to
+  change intended behavior without an explicit behavior change request.
+- Preserve existing test conventions and stop at the approved test scope.
+- Put `backend/src/auth/` tests under `backend/tests/auth/`.
+- Put `backend/src/_utils/` tests under `backend/tests/_utils/`.
+- Put `backend/src/healthcheck/` tests under `backend/tests/healthcheck/`.
 - Preserve nested responsibility boundaries under each feature test folder.
-- Group shared pytest fixtures and factories under `tests/__test_utils/`.
+- Group shared pytest fixtures and factories under `backend/tests/__test_utils/`.
 - Split shared fixtures by purpose, such as database, client, and authentication modules, and load them once through the root `tests/conftest.py`.
 - Nested `conftest.py` files may define fixtures scoped to their test subtree.
 - Do not register pytest plugins in nested `conftest.py` files; load plugins once through the root `tests/conftest.py`.
@@ -25,26 +30,17 @@ Mirror the backend source top-level structure under `tests` directory.
 backend/tests/
   conftest.py
   __test_utils/
-    fixtures/
-      database_fixtures.py
-      client_fixtures.py
-      auth_fixtures.py
-    factories/
-      user.py
-      flashcard.py
-      user_rating.py
-  users/
-    models/
-      test_db_user.py
-    services/
-      test_create_user_service.py
-  healthcheck/
+    ...
+  auth/
     test_router.py
     services/
-      test_healthcheck_service.py
-  _config/
-    test_app_settings.py
+      test_login_service.py
+  conversations/
+    test_router.py
+  flashcards/
+    test_router.py
+  healthcheck/
+    test_router.py
   _utils/
-    database/
-      test_utils.py
+    ...
 ```

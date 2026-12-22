@@ -1,5 +1,5 @@
 ---
-applyTo: "**/{test_*.py,*_test.py}"
+applyTo: "backend/tests/**/*.py"
 description: "Use when creating or updating Python tests."
 ---
 

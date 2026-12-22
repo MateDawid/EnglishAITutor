@@ -1,5 +1,5 @@
 ---
-applyTo: "**/*.test.ts"
+applyTo: "frontend/tests/**/*.ts"
 description: "Use when creating or updating TypeScript frontend unit tests."
 ---
 
@@ -9,7 +9,9 @@ Write reliable, readable Vitest tests for frontend services, hooks, utilities, a
 
 ## Conventions
 
-1. **File naming and placement** — Co-locate tests with the code they cover and name them `<tested-file>.test.ts`, matching the project's existing pattern.
+1. **File naming and placement** — Place tests in the mirrored `frontend/tests`
+   feature area, not under `frontend/src`, and name them
+   `<tested-file>.test.ts`, matching the project's existing pattern.
 2. **Group related tests** — Use `describe` blocks named for the service, hook, utility, or behavior under test. Keep each `it` or `test` case focused on one observable behavior.
 3. **Meaningful behavior coverage** — Write tests for the behavior introduced or changed by the created or updated code. Focus on observable outcomes, meaningful normal and edge cases, and the most important failure paths. Do not optimize for an arbitrary test count or coverage maximum; stop at the approved test plan and do not expand coverage without approval.
 4. **Avoid redundant tests** — Do not duplicate cases already covered by existing tests. Do not test framework behavior, implementation details, constants, trivial rendering, or behavior that does not provide a meaningful observable outcome.
