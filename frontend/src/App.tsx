@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 import ChatPage from './chat/pages/ChatPage';
 
@@ -23,14 +23,12 @@ function App() {
           <Route path="/auth/login" element={<LoginPage />} />
           <Route path="/auth/register" element={<RegisterPage />} />
           <Route path="/" element={<BasePage />}>
-            <Route
-              index
-              element={<HomePage />}
-            />
+            <Route index element={<Navigate to="/home" replace />} />
+            <Route path="home" element={<HomePage />} />
             <Route path="flashcards" element={<FlashcardsPage />} />
-            <Route path="chat*" element={<ChatPage />} />
-            <Route path="*" element={<div>404 Not Found</div>} />
+            <Route path="chat/*" element={<ChatPage />} />
           </Route>
+          <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </AlertProvider>
     </ThemeProvider>
