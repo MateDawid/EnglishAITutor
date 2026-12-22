@@ -53,7 +53,7 @@ function RegisterPage() {
   const handleRegister = async (formData: RegisterFormData) => {
     registerUser(formData).then(() => {
       setAlert({ type: 'success', message: 'Registration successful.' });
-      navigate('/login');
+      navigate('/auth/login');
     }).catch((error: ApiErrorResponse) => {
       setAlert({ type: 'error', message: getErrorMessage(error) });
     });
@@ -135,7 +135,7 @@ function RegisterPage() {
         </StyledRedirectTypography>
         <StyledButton
           type="button"
-          onClick={() => navigate('/login')}
+          onClick={() => navigate('/auth/login')}
           variant="contained"
           fullWidth
         >

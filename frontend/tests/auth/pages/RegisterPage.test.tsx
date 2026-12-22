@@ -117,7 +117,7 @@ describe('RegisterPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Log in' }));
 
-    expect(mockNavigate).toHaveBeenCalledWith('/login');
+    expect(mockNavigate).toHaveBeenCalledWith('/auth/login');
   });
 
   it('renders current alert message', () => {

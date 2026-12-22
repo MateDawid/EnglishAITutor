@@ -44,7 +44,7 @@ describe('BasePage', () => {
     render(<BasePage />);
 
     await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/login', { replace: true });
+      expect(mockNavigate).toHaveBeenCalledWith('/auth/login', { replace: true });
     });
   });
 

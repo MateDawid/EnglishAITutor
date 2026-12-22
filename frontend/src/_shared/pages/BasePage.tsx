@@ -15,7 +15,7 @@ export function BasePage() {
     isAuthenticated()
       .then((authenticated) => {
         if (active && !authenticated) {
-          navigate('/login', { replace: true });
+          navigate('/auth/login', { replace: true });
         }
       })
       .catch(() => {

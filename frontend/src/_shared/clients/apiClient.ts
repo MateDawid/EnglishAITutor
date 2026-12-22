@@ -103,7 +103,7 @@ client.interceptors.response.use(
     }
 
     if (error.response?.status === 401 && !isAuthRequest(error.config?.url)) {
-      window.location.href = "/login";
+      window.location.href = "/auth/login";
     }
 
     return Promise.reject(error);

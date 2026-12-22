@@ -20,8 +20,8 @@ function App() {
     <ThemeProvider theme={theme}>
       <AlertProvider>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/auth/login" element={<LoginPage />} />
+          <Route path="/auth/register" element={<RegisterPage />} />
           <Route path="/" element={<BasePage />}>
             <Route
               index

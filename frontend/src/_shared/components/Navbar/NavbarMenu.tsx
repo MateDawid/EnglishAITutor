@@ -35,7 +35,7 @@ export default function NavbarMenu({ ...props }) {
     handleClose();
     try {
       await logoutUser();
-      navigate('/login', { replace: true });
+      navigate('/auth/login', { replace: true });
     } catch {
       setAlert({ type: 'error', message: 'Unable to log out. Please try again.' });
     }

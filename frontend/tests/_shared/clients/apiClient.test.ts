@@ -91,7 +91,7 @@ describe('apiClient interceptors', () => {
     };
 
     await expect(errorHandler(error)).rejects.toBe(error);
-    expect(window.location.href).toContain('/login');
+    expect(window.location.href).toContain('/auth/login');
   });
 
   it('does not redirect after a 401 from an authentication endpoint', async () => {

@@ -114,7 +114,7 @@ function LoginPage(): JSX.Element {
         </StyledRedirectTypography>
         <StyledButton
           type="button"
-          onClick={() => navigate('/register')}
+          onClick={() => navigate('/auth/register')}
           variant="contained"
           fullWidth
         >
