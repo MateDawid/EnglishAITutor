@@ -4,7 +4,7 @@ import ChatPage from './chat/pages/ChatPage';
 
 import { ThemeProvider } from '@mui/material/styles';
 import { BasePage } from './_shared/pages/BasePage';
-import { HomePage } from './_shared/pages/HomePage';
+import { HomePage } from './home/pages/HomePage';
 import FlashcardsPage from './flashcards/pages/FlashcardsPage';
 import { theme } from './_shared/theme';
 import LoginPage from './auth/pages/LoginPage';
