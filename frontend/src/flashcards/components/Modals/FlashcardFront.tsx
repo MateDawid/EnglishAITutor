@@ -1,6 +1,6 @@
 
-import { PaperFace, CardBox, HeaderTypography, WordTypography, RevealButton, StyledChip, WordBox } from '../styles';
-import type { Flashcard } from '../../types';
+import { PaperFace, CardBox, HeaderTypography, WordTypography, RevealButton, StyledChip, WordBox } from '@/flashcards/styles';
+import type { Flashcard } from '@/flashcards/types';
 import type { JSX } from '@emotion/react/jsx-dev-runtime';
 
 

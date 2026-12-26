@@ -1,14 +1,15 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 import ChatPage from './chat/pages/ChatPage';
 
 import { ThemeProvider } from '@mui/material/styles';
-import { BasePage, HomePage } from './core/pages';
+import { BasePage } from './_shared/pages/BasePage';
+import { HomePage } from './home/pages/HomePage';
 import FlashcardsPage from './flashcards/pages/FlashcardsPage';
-import { theme } from './core/theme';
+import { theme } from './_shared/theme';
 import LoginPage from './auth/pages/LoginPage';
 import RegisterPage from './auth/pages/RegisterPage';
-import { AlertProvider } from './core/store/AlertContext';
+import { AlertProvider } from './_shared/store/AlertContext';
 
 
 /**
@@ -19,18 +20,15 @@ function App() {
     <ThemeProvider theme={theme}>
       <AlertProvider>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/auth/login" element={<LoginPage />} />
+          <Route path="/auth/register" element={<RegisterPage />} />
           <Route path="/" element={<BasePage />}>
-            <Route
-              index
-              element={<HomePage />}
-            />
+            <Route index element={<Navigate to="/home" replace />} />
+            <Route path="home" element={<HomePage />} />
             <Route path="flashcards" element={<FlashcardsPage />} />
-            <Route path="chat*" element={<ChatPage />} />
-            <Route path="*" element={<div>404 Not Found</div>} />
-
+            <Route path="chat/*" element={<ChatPage />} />
           </Route>
+          <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </AlertProvider>
     </ThemeProvider>

@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import type { SxProps, Theme } from '@mui/system';
-import { StyledPaper } from '../../styles';
+import { StyledPaper } from '@/_shared/styles';
 import { CHAT_PAGE_TOP_OFFSET_PX } from './ChatBox.utils';
 
 export const ChatPageContainer = styled(Box)({

@@ -2,7 +2,7 @@ import type { ChatConversation, ChatMessage } from '@mui/x-chat/core';
 import {
   testInitialConversations,
   testInitialMessages,
-} from '../pages/testData';
+} from '../data/testData';
 
 export const CHAT_PAGE_TOP_OFFSET_PX = 64;
 

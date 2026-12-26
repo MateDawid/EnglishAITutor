@@ -11,10 +11,10 @@ import { useChat, useComposerContext } from '@mui/x-chat/headless';
 import { useChatStore, useConversations } from '@mui/x-chat/core';
 import { ChatComposerTextArea } from '@mui/x-chat/ChatComposer';
 import { ChatComposerSendButton } from '@mui/x-chat/ChatComposer';
-import client from '../../core/apiClient';
-import { useAlertContext } from '../../core/store/AlertContext';
+import client from '@/_shared/clients/apiClient';
+import { useAlertContext } from '@/_shared/store/AlertContext';
 import type { ConversationListResponse } from './ConversationsList.utils';
-import { Tutor, User } from '../pages/participants';
+import { Tutor, User } from '../data/participants';
 import type { SyntheticEvent } from 'react';
 import { ConversationMessages } from './ConversationMessages';
 import {

@@ -9,12 +9,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from flashcards.enums import RatingFilter, DatabaseRating
 from flashcards.models.db_flashcard import PartOfSpeech
 from flashcards.services.learning_session_service.service import get_learning_session_from_db
-from utils.database import get_db
+from _utils.database import get_db
 from flashcards.schemas import FlashcardSchema, UserRatingSchema
 from flashcards.services.flashcard_service import get_flashcards_from_db, update_or_create_user_rating
-from utils.filtering import FilterByStringQuery
-from utils.pagination import PaginationQuery, PaginatedResponse
-from utils.sorting import OrderByQuery
+from _utils.filtering import FilterByStringQuery
+from _utils.pagination import PaginationQuery, PaginatedResponse
+from _utils.sorting import OrderByQuery
 
 router = APIRouter()
 

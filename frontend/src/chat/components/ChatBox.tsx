@@ -5,13 +5,13 @@ import type { ReactElement } from 'react';
 import { useMemo } from 'react';
 import { ConversationsList } from './ConversationsList';
 import { ConversationPanel } from './ConversationPanel';
-import { useConversationsList } from './useConversationsList';
+import { useConversationsList } from '../hooks/useConversationsList';
 import {
   getInitialMessagesForConversations,
 } from './ChatBox.utils';
-import { User, Tutor } from '../pages/participants';
-import { testAdapter } from '../pages/testData';
-import { StyledDivider, StyledTypography } from '../../styles';
+import { User, Tutor } from '../data/participants';
+import { testAdapter } from '../data/testData';
+import { StyledDivider, StyledTypography } from '@/_shared/styles';
 import {
   ChatPageContainer,
   ChatPagePaper,

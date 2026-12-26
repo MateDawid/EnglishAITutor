@@ -1,5 +1,5 @@
 
-import { StyledTypography, StyledDivider } from '../../styles';
+import { StyledTypography, StyledDivider } from '@/_shared/styles';
 import { FlashcardsDataGrid } from '../components/FlashcardsDataGrid';
 import { useEffect } from 'react';
 import { FlashcardsPaper } from './FlashcardsPage.styles';

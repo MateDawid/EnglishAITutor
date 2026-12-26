@@ -1,8 +1,8 @@
 import FlashcardFront from './FlashcardFront';
 import FlashcardBack from './FlashcardBack';
-import type { Flashcard } from '../../types';
+import type { Flashcard } from '@/flashcards/types';
 import type { JSX } from 'react';
-import { StyledPaper } from '../styles';
+import { StyledPaper } from '@/flashcards/styles';
 import type { FlashcardHandleCloseArgs } from './types';
 
 

@@ -1,5 +1,5 @@
 import type { ChatConversation } from '@mui/x-chat/core';
-import { Tutor, User } from '../pages/participants';
+import { Tutor, User } from '../data/participants';
 import { CHAT_PAGE_TOP_OFFSET_PX } from './ChatBox.utils';
 
 const CHAT_NON_LIST_VERTICAL_SPACE_PX = 150;

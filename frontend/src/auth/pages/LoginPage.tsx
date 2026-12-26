@@ -5,8 +5,8 @@ import { isAxiosError } from 'axios';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { loginUser, type LoginFormData } from '../services/LoginService';
 import { useForm } from 'react-hook-form';
-import { useAlertContext } from '../../core/store/AlertContext';
-import { StyledAlert, StyledAppTitleTypography, StyledAvatar, StyledButton, StyledForm, StyledPageTitleTypography, StyledPaper, StyledRedirectTypography, StyledTextField } from './styles';
+import { useAlertContext } from '@/_shared/store/AlertContext';
+import { StyledAlert, StyledAppTitleTypography, StyledAvatar, StyledButton, StyledForm, StyledPageTitleTypography, StyledPaper, StyledRedirectTypography, StyledTextField } from './AuthPage.styles';
 import { navigateToHomeIfAuthenticated } from './utils';
 
 
@@ -114,7 +114,7 @@ function LoginPage(): JSX.Element {
         </StyledRedirectTypography>
         <StyledButton
           type="button"
-          onClick={() => navigate('/register')}
+          onClick={() => navigate('/auth/register')}
           variant="contained"
           fullWidth
         >

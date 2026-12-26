@@ -8,12 +8,12 @@ from sqlalchemy.orm.strategy_options import with_expression
 from auth.models import DbUser
 from flashcards.enums import RatingFilter, DatabaseRating
 from flashcards.services.utils import _get_user_rating_query
-from utils.filtering.services.filtering_service import get_db_query_with_filtering
-from utils.sorting import get_db_query_with_ordering
+from _utils.filtering.services.filtering_service import get_db_query_with_filtering
+from _utils.sorting import get_db_query_with_ordering
 from flashcards.models import DbFlashcard, DbUserRating
 from flashcards.schemas import FlashcardSchema, UserRatingSchema
-from utils.pagination import get_paginated_response, PaginationQuery, PaginatedResponse
-from utils.types import SelectType
+from _utils.pagination import get_paginated_response, PaginationQuery, PaginatedResponse
+from _utils.types import SelectType
 
 
 async def get_flashcards_from_db(

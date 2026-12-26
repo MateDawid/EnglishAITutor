@@ -3,7 +3,7 @@ from datetime import UTC, datetime, timedelta
 import jwt
 
 from auth.constants import CSRF_TOKEN_EXPIRE_SECONDS
-from config import settings
+from _config import settings
 
 
 def create_csrf_token() -> str:

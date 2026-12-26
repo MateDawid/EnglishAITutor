@@ -1,7 +1,7 @@
 import { Pagination, PaginationItem } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { FlashcardRating } from '../../constants';
-import type { FlashcardRatingValue } from '../../constants';
+import { FlashcardRating } from '@/flashcards/constants';
+import type { FlashcardRatingValue } from '@/flashcards/constants';
 
 export const StyledPagination = styled(Pagination)(() => ({
     display: 'flex',

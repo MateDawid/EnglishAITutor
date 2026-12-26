@@ -14,7 +14,7 @@ from fastapi import (
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from utils.database import get_db
+from _utils.database import get_db
 from auth.schemas import UserCreateSchema, UserRetrieveSchema
 from auth.models import DbUser
 from auth.services.token_service import create_access_token

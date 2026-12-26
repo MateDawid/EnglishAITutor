@@ -4,7 +4,7 @@ from starlette.responses import JSONResponse, Response
 
 from auth.constants import CSRF_TOKEN_HEADER_NAME
 from auth.services.csrf_service import verify_csrf_token
-from config import settings
+from _config import settings
 
 
 class TrustedOriginCSRFMiddleware(BaseHTTPMiddleware):
